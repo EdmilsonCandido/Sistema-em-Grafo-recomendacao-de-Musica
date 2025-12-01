@@ -1,0 +1,32 @@
+
+
+CREATE  // Criar nós para ausuários
+      (usua1:Usuario1{nome:"Carlos"}),
+      (usua2:Usuario2{nome:"Tertulio"}),
+      // Criar nós para artistas
+      (art1:Artista1{nome:"Fernando"}),
+      (art2:Artista2{nome:"Manoel"}),
+      // Criar nós para músicas
+      (music1:Musica1{nome:"Dijavan"}),
+      (music2:Musica2{nome:"Tapioca"}),
+      (music3:Musica3{nome:"Bomboniere"}),
+      
+      // Criar relacionamentos entre usuários e músicas
+      (usua1)-[:OUVIU]->(music2),
+      (usua2)-[:OUVIU]->(music2),
+      (usua2)-[:OUVIU]->(music3),
+
+     // Criar relacionamentos entre músicas e artistas
+      (music1)-[:INTERPRETADA_POR]->(art1),
+      (music2)-[:INTERPRETADA_POR]->(art1),
+      (music3)-[:INTERPRETADA_POR]->(art2)
+
+2. Consulta para Recomendações
+
+
+// Recomendação de músicas para um usuário específico (por exemplo, Usuário1)
+MATCH(usu:Usuario1{nome:"Carlos"})-[:OUVIU]->(musi:Musica2)<-[:OUVIU]-(usuar:Usuario2{nome:"Tertulio"})
+MATCH(usuar)-[:OUVIU]->(recomendacao:Musica2)
+WHERE NOT(usu)-[:OUVIU]->(recomendacao)
+RETURN DISTINCT recomendacao.nome AS MusicaRecomendada
+      
